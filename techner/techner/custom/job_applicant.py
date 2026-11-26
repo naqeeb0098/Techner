@@ -1,5 +1,9 @@
-import frappe
+import html
+import math
 import re
+from collections import Counter
+
+import frappe
 
 def clean_unicode_text(text):
     """Remove invalid surrogate characters that MySQL utf8mb4 can't encode."""
@@ -261,6 +265,8 @@ def get_applications_by_email(email):
             "custom_applicant_notes",
             "status",
             "creation",
+            "resume_attachment",
+            "custom_resume_extraction",
         ],
         order_by="creation desc",
         limit_page_length=0,
@@ -281,7 +287,220 @@ def get_applications_by_email(email):
             if not d.custom_job_opening_title:
                 d.custom_job_opening_title = titles.get(d.job_title)
 
+    cv_texts = set_cv_match(applications)
+    set_job_match(applications, cv_texts)
     return applications
+
+
+CV_STOP_WORDS = set(
+    "the and for with from that this have has are was were will your you our their they them his her "
+    "its into over under about also such than then there these those which while what when where who "
+    "whom been being had having can could should would may might must not but all any each other some "
+    "more most very per via etc".split()
+)
+
+
+def get_cv_terms(text):
+    return Counter(
+        word
+        for word in re.findall(r"[a-z][a-z0-9+#.]{2,}", (text or "").lower())
+        if word not in CV_STOP_WORDS
+    )
+
+
+def get_cv_similarity(terms, base_terms):
+    """Word-frequency cosine similarity (0-100) between two CV texts."""
+    dot = sum(terms[word] * base_terms[word] for word in terms.keys() & base_terms.keys())
+    norm = math.sqrt(sum(v * v for v in terms.values())) * math.sqrt(sum(v * v for v in base_terms.values()))
+    return round(100 * dot / norm) if norm else None
+
+
+def get_cv_match_level(percent):
+    if percent >= 100:
+        return "exact"
+    if percent >= 90:
+        return "high"
+    if percent >= 80:
+        return "good"
+    if percent >= 70:
+        return "partial"
+    return "different"
+
+
+def set_cv_match(applications):
+    """Har application ki CV (custom_resume_extraction ka text) ko sabse pehli application ki CV text se compare karo.
+    Resume text client ko nahi bheja jata, sirf `cv_match`, `cv_version` aur `cv_baseline`.
+    Returns {application: CV text}, Job Match ke liye."""
+    cv_texts = {}
+    # kisi application ka text extract na hua ho to usi resume file wali doosri application ka extracted text le lo
+    text_by_file = {}
+    for d in applications:
+        if d.custom_resume_extraction and d.resume_attachment:
+            text_by_file.setdefault(d.resume_attachment, d.custom_resume_extraction)
+
+    baseline = None
+    base_terms = None
+    # applications latest pehle hain, isliye purani se nayi ki taraf chalo
+    for version, d in enumerate(reversed(applications), start=1):
+        d.cv_version = version
+        text = d.pop("custom_resume_extraction", None) or text_by_file.get(d.resume_attachment)
+        cv_texts[d.name] = text
+
+        if not text:
+            d.cv_match = {"level": "none", "percent": None}
+            continue
+
+        if baseline is None:
+            baseline = d
+            base_terms = get_cv_terms(text)
+            d.cv_match = {"level": "baseline", "percent": None}
+            continue
+
+        percent = get_cv_similarity(get_cv_terms(text), base_terms)
+        d.cv_match = (
+            {"level": get_cv_match_level(percent), "percent": percent}
+            if percent is not None
+            else {"level": "none", "percent": None}
+        )
+
+    for d in applications:
+        d.cv_baseline = baseline.name if baseline else None
+
+    return cv_texts
+
+
+REQUIREMENT_STOP_WORDS = CV_STOP_WORDS | set(
+    "join role team work working looking hiring opportunity offer we're ability able strong good great "
+    "excellent including include within across based years year experience experienced skills skill "
+    "knowledge understanding required requirements requirement preferred plus must-have nice-to-have "
+    "responsibilities responsibility key new well use using help part high level hands-on proven solid "
+    "deep minimum least ensure support related relevant field in of or to on at by as an is be we us it "
+    "candidates candidate holders along".split()
+)
+REQUIREMENT_TOKEN = r"[A-Za-z0-9][A-Za-z0-9+#.\-/]*[A-Za-z0-9+#]|[A-Za-z0-9]"
+
+# Job Opening description ke kaunse sections requirements hain aur kaunse nahi
+REQUIREMENT_HEADINGS = re.compile(
+    r"responsib|requirement|qualif|skill|education|certif|eligib|job description|role overview"
+    r"|about the role|about job|duties|must|technical|tools|experience"
+)
+NON_REQUIREMENT_HEADINGS = re.compile(
+    r"offer|you.ll get|benefit|compensation|location|employment type|working hours|salary|perks"
+    r"|why join|how to apply"
+)
+
+
+def get_requirement_text(description):
+    """Description se sirf requirement / responsibility wale hisse nikalo (What We Offer, Location wagera nahi)."""
+    text = re.sub(r"(?i)</?(span|strong|b|i|em|u|a)(\s[^>]*)?>", "", description or "")
+    text = re.sub(r"(?i)</(p|li|h[1-6]|div)>|<br\s*/?>", "\n", text)
+    lines = [html.unescape(re.sub(r"<[^>]+>", " ", line)).strip() for line in text.split("\n")]
+
+    keep, in_requirements = [], True
+    for line in lines:
+        if not line:
+            continue
+        low = line.lower()
+        heading = low.split(":")[0] if ":" in low[:40] else (low if len(low) < 45 else "")
+        if heading and NON_REQUIREMENT_HEADINGS.search(heading):
+            # "Location: Remote" sirf ye line chhodo, "What We Offer:" poora section chhodo
+            if low.rstrip(": ").strip() == heading.strip():
+                in_requirements = False
+            continue
+        if heading and len(low) < 45 and REQUIREMENT_HEADINGS.search(heading):
+            in_requirements = True
+            continue
+        if in_requirements:
+            keep.append(line)
+    return "\n".join(keep)
+
+
+def get_requirement_terms(description):
+    """Requirement hisson ke technical terms: bold phrases, acronyms / proper nouns (AutoCAD, RAN, Nokia, 5G).
+    Returns {lowercase term: term as written in the Job Opening}."""
+    requirement_text = get_requirement_text(description)
+    terms = {}
+
+    for line in requirement_text.split("\n"):
+        for i, word in enumerate(re.findall(REQUIREMENT_TOKEN, line)):
+            low = word.lower()
+            if len(low) < 2 or low.isdigit() or low in REQUIREMENT_STOP_WORDS:
+                continue
+            # line ka pehla lafz capital hota hi hai, isliye wo technical nahi maana
+            is_technical = (
+                any(c.isdigit() for c in word) or (i > 0 and word[0].isupper()) or sum(c.isupper() for c in word) >= 2
+            )
+            if is_technical:
+                terms[low] = word
+
+    # bold kiye gaye chhote phrases bhi keywords hain; poore bold jumle nahi
+    requirement_low = requirement_text.lower()
+    bold_parts = (
+        html.unescape(re.sub(r"<[^>]+>", " ", part))
+        for part in re.findall(r"(?is)<(?:strong|b)[^>]*>(.*?)</(?:strong|b)>", description or "")
+    )
+    bold_text = " ".join(part for part in bold_parts if len(part.split()) <= 5)
+    for word in re.findall(REQUIREMENT_TOKEN, bold_text):
+        low = word.lower()
+        if len(low) > 1 and not low.isdigit() and low not in REQUIREMENT_STOP_WORDS and low in requirement_low:
+            terms.setdefault(low, word)
+
+    return terms
+
+
+def get_job_opening_terms():
+    """{job opening: requirement keywords} aur har keyword ka weight (jo keyword har opening mein ho uska weight kam)."""
+    openings = frappe.get_all("Job Opening", fields=["name", "description"])
+    terms = {d.name: get_requirement_terms(d.description) for d in openings}
+    document_frequency = Counter(term for opening_terms in terms.values() for term in opening_terms)
+    weights = {
+        term: math.log((len(openings) + 1) / (count + 0.5)) + 0.3
+        for term, count in document_frequency.items()
+    }
+    return terms, weights
+
+
+def get_job_match_level(percent):
+    if percent >= 45:
+        return "strong"
+    if percent >= 30:
+        return "good"
+    if percent >= 20:
+        return "partial"
+    return "low"
+
+
+def set_job_match(applications, cv_texts):
+    """Har application ki CV ko usi Job Opening ki requirements (description ke keywords) se match karo:
+    `job_match` (%, level, mile / missing keywords)."""
+    opening_terms, weights = get_job_opening_terms()
+
+    for d in applications:
+        requirement_terms = opening_terms.get(d.job_title)
+        text = cv_texts.get(d.name)
+        if not requirement_terms:
+            d.job_match = {"level": "no_opening"}
+            continue
+        if not text:
+            d.job_match = {"level": "no_cv"}
+            continue
+
+        cv_terms = {word.lower() for word in re.findall(REQUIREMENT_TOKEN, text)}
+        # sabse khaas (zyada weight wale) keywords pehle
+        ranked = sorted(requirement_terms, key=lambda term: -weights[term])
+        matched = [term for term in ranked if term in cv_terms]
+        missing = [term for term in ranked if term not in cv_terms]
+
+        total = sum(weights[term] for term in ranked)
+        percent = round(100 * sum(weights[term] for term in matched) / total)
+        d.job_match = {
+            "level": get_job_match_level(percent),
+            "percent": percent,
+            "matched_count": len(matched),
+            "total_count": len(ranked),
+            "matched": [requirement_terms[term] for term in matched[:10]],
+            "missing": [requirement_terms[term] for term in missing[:10]],
+        }
 
 
 @frappe.whitelist()

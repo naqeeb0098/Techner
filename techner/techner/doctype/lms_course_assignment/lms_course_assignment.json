@@ -1,0 +1,194 @@
+{
+ "actions": [],
+ "autoname": "LCA-.#####",
+ "creation": "2026-11-25 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "assignment_type",
+  "member",
+  "member_name",
+  "course",
+  "course_title",
+  "column_break_1",
+  "posting_date",
+  "expiry_date",
+  "title",
+  "courses_section",
+  "courses",
+  "members_section",
+  "members",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "Employee",
+   "description": "Employee: one employee, many courses. Course: one course, many employees.",
+   "fieldname": "assignment_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Assign By",
+   "options": "Employee\nCourse",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.assignment_type=='Employee'",
+   "fieldname": "member",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Member",
+   "mandatory_depends_on": "eval:doc.assignment_type=='Employee'",
+   "options": "User"
+  },
+  {
+   "depends_on": "eval:doc.assignment_type=='Employee'",
+   "fetch_from": "member.full_name",
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "label": "Member Name",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.assignment_type=='Course'",
+   "fieldname": "course",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Course",
+   "mandatory_depends_on": "eval:doc.assignment_type=='Course'",
+   "options": "LMS Course"
+  },
+  {
+   "depends_on": "eval:doc.assignment_type=='Course'",
+   "fetch_from": "course.title",
+   "fieldname": "course_title",
+   "fieldtype": "Data",
+   "label": "Course Title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "description": "Used for rows that don't have their own Expiry Date.",
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Title",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.assignment_type=='Employee'",
+   "fieldname": "courses_section",
+   "fieldtype": "Section Break",
+   "label": "Courses"
+  },
+  {
+   "fieldname": "courses",
+   "fieldtype": "Table",
+   "label": "Courses",
+   "mandatory_depends_on": "eval:doc.assignment_type=='Employee'",
+   "options": "LMS Course Assignment Course"
+  },
+  {
+   "depends_on": "eval:doc.assignment_type=='Course'",
+   "fieldname": "members_section",
+   "fieldtype": "Section Break",
+   "label": "Employees"
+  },
+  {
+   "fieldname": "members",
+   "fieldtype": "Table",
+   "label": "Employees",
+   "mandatory_depends_on": "eval:doc.assignment_type=='Course'",
+   "options": "LMS Course Assignment Member"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "LMS Course Assignment",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-25 18:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Techner",
+ "name": "LMS Course Assignment",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Moderator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "assignment_type,member,course",
+ "show_title_field_in_link": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}
