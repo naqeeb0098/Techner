@@ -1,0 +1,288 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "MBJA-.#####",
+ "creation": "2026-12-10 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "position_details_section",
+  "job_title",
+  "basic_information_section",
+  "applicant_name",
+  "email_address",
+  "column_break_basic",
+  "current_location",
+  "phone_number",
+  "professional_overview_section",
+  "total_years_of_experience",
+  "medical_billing_rcm_experience",
+  "column_break_overview",
+  "english_communication",
+  "section_break_summary",
+  "professional_summary",
+  "compensation_availability_section",
+  "current_salary",
+  "expected_salary",
+  "column_break_compensation",
+  "notice_period_availability",
+  "certifications_training_section",
+  "certifications_and_training",
+  "software_proficiency_section",
+  "software_proficiency",
+  "final_details_section",
+  "resume_attachment",
+  "review_section",
+  "status",
+  "column_break_review",
+  "review_notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "position_details_section",
+   "fieldtype": "Section Break",
+   "label": "Position Details",
+   "description": "Please specify the role/position you are applying for"
+  },
+  {
+   "fieldname": "job_title",
+   "fieldtype": "Data",
+   "label": "Job Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "basic_information_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Information"
+  },
+  {
+   "fieldname": "applicant_name",
+   "fieldtype": "Data",
+   "label": "Applicant Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "email_address",
+   "fieldtype": "Data",
+   "label": "Email Address",
+   "reqd": 1,
+   "options": "Email",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_basic",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_location",
+   "fieldtype": "Data",
+   "label": "Current Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Data",
+   "label": "Phone Number",
+   "reqd": 1,
+   "options": "Phone"
+  },
+  {
+   "fieldname": "professional_overview_section",
+   "fieldtype": "Section Break",
+   "label": "Professional Overview"
+  },
+  {
+   "fieldname": "total_years_of_experience",
+   "fieldtype": "Data",
+   "label": "Total Years of Experience",
+   "reqd": 1
+  },
+  {
+   "fieldname": "medical_billing_rcm_experience",
+   "fieldtype": "Data",
+   "label": "Medical Billing / RCM Experience",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_overview",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "english_communication",
+   "fieldtype": "Select",
+   "label": "English Communication",
+   "reqd": 1,
+   "options": "\nBasic\nIntermediate\nFluent",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_break_summary",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "professional_summary",
+   "fieldtype": "Small Text",
+   "label": "Professional Summary (Optional)"
+  },
+  {
+   "fieldname": "compensation_availability_section",
+   "fieldtype": "Section Break",
+   "label": "Compensation & Availability"
+  },
+  {
+   "fieldname": "current_salary",
+   "fieldtype": "Data",
+   "label": "Current Salary"
+  },
+  {
+   "fieldname": "expected_salary",
+   "fieldtype": "Data",
+   "label": "Expected Salary",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_compensation",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notice_period_availability",
+   "fieldtype": "Data",
+   "label": "Notice Period / Availability",
+   "reqd": 1
+  },
+  {
+   "fieldname": "certifications_training_section",
+   "fieldtype": "Section Break",
+   "label": "Certifications & Training"
+  },
+  {
+   "fieldname": "certifications_and_training",
+   "fieldtype": "Small Text",
+   "label": "Certifications & Training",
+   "description": "Please list relevant certifications and training completed."
+  },
+  {
+   "fieldname": "software_proficiency_section",
+   "fieldtype": "Section Break",
+   "label": "Software Proficiency"
+  },
+  {
+   "fieldname": "software_proficiency",
+   "fieldtype": "Small Text",
+   "label": "Software Proficiency",
+   "description": "Please list medical billing software and systems you have experience using."
+  },
+  {
+   "fieldname": "final_details_section",
+   "fieldtype": "Section Break",
+   "label": "Final Details"
+  },
+  {
+   "fieldname": "resume_attachment",
+   "fieldtype": "Attach",
+   "label": "Resume Attachment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "review_section",
+   "fieldtype": "Section Break",
+   "label": "Review",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nShortlisted\nInterview\nRejected\nHired",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_review",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "review_notes",
+   "fieldtype": "Small Text",
+   "label": "Review Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Techner",
+ "name": "Medical Billing Job Application",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "applicant_name,email_address,job_title",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "color": "Blue",
+   "title": "Open"
+  },
+  {
+   "color": "Orange",
+   "title": "Shortlisted"
+  },
+  {
+   "color": "Purple",
+   "title": "Interview"
+  },
+  {
+   "color": "Red",
+   "title": "Rejected"
+  },
+  {
+   "color": "Green",
+   "title": "Hired"
+  }
+ ],
+ "title_field": "applicant_name",
+ "track_changes": 1
+}
