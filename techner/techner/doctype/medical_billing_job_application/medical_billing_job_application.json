@@ -7,6 +7,7 @@
  "engine": "InnoDB",
  "field_order": [
   "position_details_section",
+  "medical_billing_opening",
   "job_title",
   "basic_information_section",
   "applicant_name",
@@ -43,6 +44,14 @@
    "fieldtype": "Section Break",
    "label": "Position Details",
    "description": "Please specify the role/position you are applying for"
+  },
+  {
+   "fieldname": "medical_billing_opening",
+   "fieldtype": "Link",
+   "label": "Opening",
+   "options": "Medical Billing Opening",
+   "in_standard_filter": 1,
+   "description": "Filled when the candidate applies from the Medical Billing openings page."
   },
   {
    "fieldname": "job_title",
@@ -213,7 +222,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-10 12:00:00.000000",
+ "modified": "2026-12-10 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "Techner",
  "name": "Medical Billing Job Application",

@@ -23,7 +23,7 @@
  "list_columns": [],
  "login_required": 0,
  "max_attachment_size": 10,
- "modified": "2026-12-10 12:00:00.000000",
+ "modified": "2026-12-10 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "Techner",
  "name": "medical-billing-job-application",
@@ -50,6 +50,19 @@
    "read_only": 0,
    "show_in_filter": 0,
    "reqd": 0
+  },
+  {
+   "allow_read_on_all_link_options": 0,
+   "fieldname": "medical_billing_opening",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Opening",
+   "max_length": 0,
+   "max_value": 0,
+   "precision": "",
+   "read_only": 1,
+   "reqd": 0,
+   "show_in_filter": 0
   },
   {
    "fieldname": "job_title",
@@ -375,7 +388,10 @@
    "max_value": 0,
    "precision": "",
    "read_only": 0,
-   "show_in_filter": 0
+   "show_in_filter": 0,
+   "description": "PDF only."
   }
- ]
+ ],
+ "client_script": "// Opening chosen on the /medical-billing-openings page: \"Apply Now\" keeps it in localStorage\n// (like the General openings); a shared link can also pass ?medical_billing_opening=MBO-00001.\nconst OPENING_FIELD = \"medical_billing_opening\";\nconst OPENING_STORAGE_KEY = \"selected_medical_billing_opening\";\n\nfunction is_pdf_file(file_url) {\n\tif (!file_url) return true;\n\tconst clean_url = decodeURIComponent(String(file_url)).split(\"?\")[0].split(\"#\")[0].trim().toLowerCase();\n\treturn clean_url.endsWith(\".pdf\");\n}\n\nfunction show_resume_pdf_error() {\n\tfrappe.msgprint({\n\t\ttitle: __(\"Invalid Resume Format\"),\n\t\tmessage: __(\"Only PDF files are allowed in Resume Attachment. Please upload a PDF file.\"),\n\t\tindicator: \"red\",\n\t});\n}\n\nfrappe.web_form.on(\"resume_attachment\", (field, value) => {\n\tif (!value || is_pdf_file(value)) return;\n\tshow_resume_pdf_error();\n\tfrappe.web_form.set_value(\"resume_attachment\", \"\");\n});\n\nfrappe.web_form.after_load = () => {\n\tconst resume = frappe.web_form.fields_dict.resume_attachment;\n\tresume?.$wrapper?.find('input[type=\"file\"]').attr(\"accept\", \".pdf,application/pdf\");\n\n\tconst opening =\n\t\tfrappe.utils.get_query_params()[OPENING_FIELD] || localStorage.getItem(OPENING_STORAGE_KEY);\n\tlocalStorage.removeItem(OPENING_STORAGE_KEY);\n\tif (!opening) return;\n\n\tfetch(\n\t\t`/api/resource/Medical Billing Opening/${encodeURIComponent(opening)}`\n\t)\n\t\t.then((r) => (r.ok ? r.json() : {}))\n\t\t.then(({ data }) => {\n\t\t\tconst closed =\n\t\t\t\t!data ||\n\t\t\t\t!data.published ||\n\t\t\t\tdata.status !== \"Open\" ||\n\t\t\t\t(data.closing_date && data.closing_date < frappe.datetime.get_today());\n\t\t\tif (closed) {\n\t\t\t\tfrappe.web_form.set_value(OPENING_FIELD, \"\");\n\t\t\t\tfrappe.msgprint({\n\t\t\t\t\ttitle: __(\"Opening Closed\"),\n\t\t\t\t\tmessage: __(\"This opening is no longer accepting applications. Please see the other openings.\"),\n\t\t\t\t\tindicator: \"orange\",\n\t\t\t\t});\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tfrappe.web_form.set_value(OPENING_FIELD, data.name);\n\t\t\tfrappe.web_form.set_value(\"job_title\", data.opening_title);\n\t\t\tfrappe.web_form.set_df_property(\"job_title\", \"read_only\", 1);\n\t\t});\n};\n\nfrappe.web_form.validate = () => {\n\tconst resume = frappe.web_form.get_value(\"resume_attachment\");\n\tif (resume && !is_pdf_file(resume)) {\n\t\tshow_resume_pdf_error();\n\t\treturn false;\n\t}\n\treturn true;\n};\n",
+ "success_url": "/medical-billing-openings"
 }

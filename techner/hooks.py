@@ -284,3 +284,11 @@ scheduler_events = {
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Medical Billing openings website pages (Web Page records), kept in the app
+fixtures = [
+	{
+		"dt": "Web Page",
+		"filters": [["name", "in", ["medical-billing-openings", "medical-billing-opening-details"]]],
+	},
+]
