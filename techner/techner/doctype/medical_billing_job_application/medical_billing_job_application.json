@@ -1,8 +1,7 @@
 {
  "actions": [],
- "allow_rename": 0,
  "autoname": "MBJA-.#####",
- "creation": "2026-12-10 12:00:00.000000",
+ "creation": "2026-12-10 12:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -35,31 +34,33 @@
   "resume_attachment",
   "review_section",
   "status",
+  "internal_status",
   "column_break_review",
+  "applicant_note",
   "review_notes"
  ],
  "fields": [
   {
+   "description": "Please specify the role/position you are applying for",
    "fieldname": "position_details_section",
    "fieldtype": "Section Break",
-   "label": "Position Details",
-   "description": "Please specify the role/position you are applying for"
+   "label": "Position Details"
   },
   {
+   "description": "Filled when the candidate applies from the Medical Billing openings page.",
    "fieldname": "medical_billing_opening",
    "fieldtype": "Link",
-   "label": "Opening",
-   "options": "Medical Billing Opening",
    "in_standard_filter": 1,
-   "description": "Filled when the candidate applies from the Medical Billing openings page."
+   "label": "Opening",
+   "options": "Medical Billing Opening"
   },
   {
    "fieldname": "job_title",
    "fieldtype": "Data",
-   "label": "Job Title",
-   "reqd": 1,
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "label": "Job Title",
+   "reqd": 1
   },
   {
    "fieldname": "basic_information_section",
@@ -69,17 +70,17 @@
   {
    "fieldname": "applicant_name",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Applicant Name",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "email_address",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Email Address",
-   "reqd": 1,
    "options": "Email",
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "column_break_basic",
@@ -95,8 +96,8 @@
    "fieldname": "phone_number",
    "fieldtype": "Data",
    "label": "Phone Number",
-   "reqd": 1,
-   "options": "Phone"
+   "options": "Phone",
+   "reqd": 1
   },
   {
    "fieldname": "professional_overview_section",
@@ -122,10 +123,10 @@
   {
    "fieldname": "english_communication",
    "fieldtype": "Select",
+   "in_standard_filter": 1,
    "label": "English Communication",
-   "reqd": 1,
    "options": "\nBasic\nIntermediate\nFluent",
-   "in_standard_filter": 1
+   "reqd": 1
   },
   {
    "fieldname": "section_break_summary",
@@ -168,10 +169,10 @@
    "label": "Certifications & Training"
   },
   {
+   "description": "Please list relevant certifications and training completed.",
    "fieldname": "certifications_and_training",
    "fieldtype": "Small Text",
-   "label": "Certifications & Training",
-   "description": "Please list relevant certifications and training completed."
+   "label": "Certifications & Training"
   },
   {
    "fieldname": "software_proficiency_section",
@@ -179,10 +180,10 @@
    "label": "Software Proficiency"
   },
   {
+   "description": "Please list medical billing software and systems you have experience using.",
    "fieldname": "software_proficiency",
    "fieldtype": "Small Text",
-   "label": "Software Proficiency",
-   "description": "Please list medical billing software and systems you have experience using."
+   "label": "Software Proficiency"
   },
   {
    "fieldname": "final_details_section",
@@ -198,17 +199,16 @@
   {
    "fieldname": "review_section",
    "fieldtype": "Section Break",
-   "label": "Review",
-   "collapsible": 0
+   "label": "Review"
   },
   {
+   "default": "Open",
    "fieldname": "status",
    "fieldtype": "Select",
-   "label": "Status",
-   "options": "Open\nShortlisted\nInterview\nRejected\nHired",
-   "default": "Open",
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nShortlisted\nInterview\nRejected\nHired"
   },
   {
    "fieldname": "column_break_review",
@@ -218,15 +218,28 @@
    "fieldname": "review_notes",
    "fieldtype": "Small Text",
    "label": "Review Notes"
+  },
+  {
+   "default": "New",
+   "fieldname": "internal_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Internal Status",
+   "options": "\nNew\nReviewed\nInterviewed\nNot Recommended\nShortlisted"
+  },
+  {
+   "fieldname": "applicant_note",
+   "fieldtype": "Small Text",
+   "label": "Applicant Note"
   }
  ],
- "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-10 13:00:00.000000",
+ "modified": "2026-12-11 08:18:10.318974",
  "modified_by": "Administrator",
  "module": "Techner",
  "name": "Medical Billing Job Application",
- "naming_rule": "Expression (old style)",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
@@ -266,8 +279,8 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "search_fields": "applicant_name,email_address,job_title",
- "show_title_field_in_link": 0,
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [
