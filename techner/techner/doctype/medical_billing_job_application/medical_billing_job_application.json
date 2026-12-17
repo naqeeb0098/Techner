@@ -8,6 +8,7 @@
   "position_details_section",
   "medical_billing_opening",
   "job_title",
+  "job_tital_for_application",
   "basic_information_section",
   "applicant_name",
   "email_address",
@@ -57,9 +58,9 @@
   {
    "fieldname": "job_title",
    "fieldtype": "Data",
+   "in_filter": 1,
    "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "Job Title",
+   "label": "Job Title Opening",
    "reqd": 1
   },
   {
@@ -70,14 +71,18 @@
   {
    "fieldname": "applicant_name",
    "fieldtype": "Data",
+   "in_filter": 1,
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Applicant Name",
    "reqd": 1
   },
   {
    "fieldname": "email_address",
    "fieldtype": "Data",
+   "in_filter": 1,
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Email Address",
    "options": "Email",
    "reqd": 1
@@ -89,6 +94,8 @@
   {
    "fieldname": "current_location",
    "fieldtype": "Data",
+   "in_filter": 1,
+   "in_standard_filter": 1,
    "label": "Current Location",
    "reqd": 1
   },
@@ -123,7 +130,6 @@
   {
    "fieldname": "english_communication",
    "fieldtype": "Select",
-   "in_standard_filter": 1,
    "label": "English Communication",
    "options": "\nBasic\nIntermediate\nFluent",
    "reqd": 1
@@ -231,11 +237,20 @@
   {
    "fieldname": "applicant_note",
    "fieldtype": "Small Text",
+   "in_filter": 1,
+   "in_standard_filter": 1,
    "label": "Applicant Note"
+  },
+  {
+   "fieldname": "job_tital_for_application",
+   "fieldtype": "Data",
+   "in_filter": 1,
+   "in_standard_filter": 1,
+   "label": "Job Title for Application "
   }
  ],
  "links": [],
- "modified": "2026-12-11 08:18:10.318974",
+ "modified": "2026-12-15 16:46:39.098528",
  "modified_by": "Administrator",
  "module": "Techner",
  "name": "Medical Billing Job Application",
