@@ -77,8 +77,19 @@ def extract_resume_text(doc=None, method=None, doc_name=None, doctype=None):
     if extracted_text and doc.get(target_fieldname) != extracted_text:
         doc.db_set(target_fieldname, extracted_text.strip()[:65000])
 
+# doctypes whose attachments are extracted for Resume Search (field resume_extraction, or
+# custom_resume_extraction on Job Applicant)
+RESUME_SEARCH_DOCTYPES = [
+    "Job Applicant",
+    "Application Form",
+    "General Applicant",
+    "Utility Applicants",
+    "Medical Billing Job Application",
+]
+
+
 def file_changed(doc, method=None):
-    if doc.attached_to_doctype in ["Job Applicant", "Application Form"] and doc.attached_to_name:
+    if doc.attached_to_doctype in RESUME_SEARCH_DOCTYPES and doc.attached_to_name:
         frappe.enqueue(
             "techner.techner.custom.job_applicant.extract_resume_text",
             doc_name=doc.attached_to_name,

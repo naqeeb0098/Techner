@@ -2,7 +2,7 @@
  "actions": [],
  "allow_rename": 1,
  "autoname": "format:{email_address}-{#}",
- "creation": "2026-04-20 16:20:53.198797",
+ "creation": "2026-12-17 12:20:26.458085",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -29,6 +29,7 @@
   "applicant_notes_section",
   "applicant_notes",
   "resume_attachment",
+  "resume_extraction",
   "column_break_ngga",
   "internal_status",
   "applicant_rating",
@@ -77,6 +78,7 @@
    "fetch_from": "general_application_opening.designation",
    "fieldname": "designation",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "Designation",
    "options": "Designation"
   },
@@ -154,6 +156,15 @@
    "label": "Resume Attachment"
   },
   {
+   "description": "Text of the attached resume, filled automatically; used by Resume Search in the list.",
+   "fieldname": "resume_extraction",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Resume Extraction",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
    "fieldname": "column_break_ngga",
    "fieldtype": "Column Break"
   },
@@ -195,11 +206,11 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-06-03 15:25:14.691761",
+ "modified": "2026-12-18 06:08:00.934463",
  "modified_by": "Administrator",
  "module": "Techner",
  "name": "General Applicant",
- "naming_rule": "Expression",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {

@@ -1,5 +1,27 @@
 {
- "custom_fields": [],
+ "custom_fields": [
+  {
+   "creation": "2026-12-17 19:00:00.000000",
+   "description": "Website address of this opening (base URL + route). Click to open it.",
+   "docstatus": 0,
+   "doctype": "Custom Field",
+   "dt": "Job Opening",
+   "fieldname": "full_url",
+   "fieldtype": "Data",
+   "idx": 0,
+   "insert_after": "route",
+   "is_system_generated": 0,
+   "is_virtual": 1,
+   "label": "Full URL",
+   "modified": "2026-12-17 19:00:00.000000",
+   "modified_by": "Administrator",
+   "module": "Techner",
+   "name": "Job Opening-full_url",
+   "options": "URL",
+   "owner": "Administrator",
+   "read_only": 1
+  }
+ ],
  "custom_perms": [
   {
    "_assign": null,
@@ -66,6 +88,53 @@
  ],
  "doctype": "Job Opening",
  "links": [],
- "property_setters": [],
+ "property_setters": [
+  {
+   "_assign": null,
+   "_comments": null,
+   "_liked_by": null,
+   "_user_tags": null,
+   "creation": "2026-12-17 12:02:30.422883",
+   "default_value": null,
+   "doc_type": "Job Opening",
+   "docstatus": 0,
+   "doctype_or_field": "DocField",
+   "field_name": "designation",
+   "idx": 0,
+   "is_system_generated": 1,
+   "modified": "2026-12-17 12:02:30.441411",
+   "modified_by": "Administrator",
+   "module": "Techner",
+   "name": "Job Opening-designation-hidden",
+   "owner": "Administrator",
+   "property": "hidden",
+   "property_type": "Check",
+   "row_name": null,
+   "value": "1"
+  },
+  {
+   "_assign": null,
+   "_comments": null,
+   "_liked_by": null,
+   "_user_tags": null,
+   "creation": "2026-12-17 12:02:30.400949",
+   "default_value": null,
+   "doc_type": "Job Opening",
+   "docstatus": 0,
+   "doctype_or_field": "DocField",
+   "field_name": "designation",
+   "idx": 0,
+   "is_system_generated": 1,
+   "modified": "2026-12-17 12:02:30.421604",
+   "modified_by": "Administrator",
+   "module": "Techner",
+   "name": "Job Opening-designation-reqd",
+   "owner": "Administrator",
+   "property": "reqd",
+   "property_type": "Check",
+   "row_name": null,
+   "value": "0"
+  }
+ ],
  "sync_on_migrate": 1
 }

@@ -6,4 +6,10 @@ from frappe.model.document import Document
 
 
 class ApplicationOpening(Document):
+	@property
+	def full_url(self):
+		from techner.techner.custom.opening_url import get_opening_url
+
+		return get_opening_url(self)
+
 	pass

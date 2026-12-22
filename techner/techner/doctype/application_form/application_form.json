@@ -129,6 +129,7 @@
    "fetch_from": "application_opening.designation",
    "fieldname": "designation",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "Designation",
    "options": "Designation"
   },
@@ -475,7 +476,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-25 10:55:16.185840",
+ "modified": "2026-12-18 06:06:35.414347",
  "modified_by": "Administrator",
  "module": "Techner",
  "name": "Application Form",

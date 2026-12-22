@@ -30,6 +30,8 @@ app_license = "mit"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/techner/css/techner.css"
+# hides the Optimize / Private options of the upload box on the job application web forms
+web_include_css = ["/assets/techner/css/job_application_upload.css"]
 # web_include_js = [
 #     "/assets/techner/js/job_applicant_webform.js"
 # ]
@@ -55,7 +57,10 @@ doctype_js = {
 }
 doctype_list_js = {
 	"Job Applicant": "public/js/job_applicant_list.js",
-	"Application Form": "public/js/application_form_list.js"
+	"Application Form": "public/js/application_form_list.js",
+	"General Applicant": "public/js/resume_search_list.js",
+	"Utility Applicants": "public/js/resume_search_list.js",
+	"Medical Billing Job Application": "public/js/resume_search_list.js",
 }
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -147,6 +152,11 @@ has_permission = {
 # 	"ToDo": "custom_app.overrides.CustomToDo"
 # }
 
+override_doctype_class = {
+	# Designation is optional on Job Opening
+	"Job Opening": "techner.overrides.job_opening.CustomJobOpening",
+}
+
 # Document Events
 # ---------------
 # Hook on document methods and events
@@ -177,10 +187,15 @@ doc_events = {
 	
 	"Utility Applicants": {
 		"validate": "techner.techner.custom.utility_applicants.validate",
+		"on_update": "techner.techner.custom.job_applicant.extract_resume_text",
 	},
 	
 	"General Applicant": {
-		"validate": "techner.techner.custom.job_applicant.validate"
+		"validate": "techner.techner.custom.job_applicant.validate",
+		"on_update": "techner.techner.custom.job_applicant.extract_resume_text",
+	},
+	"Medical Billing Job Application": {
+		"on_update": "techner.techner.custom.job_applicant.extract_resume_text",
 	},
 	"Expense Claim": {
 		"validate":"techner.techner.custom.expense_claim.make_attachments_public"
@@ -285,10 +300,22 @@ scheduler_events = {
 # ignore_translatable_strings_from = []
 
 
-# Medical Billing openings website pages (Web Page records), kept in the app
+# Openings website pages (Web Page records), kept in the app
 fixtures = [
 	{
 		"dt": "Web Page",
-		"filters": [["name", "in", ["medical-billing-openings", "medical-billing-opening-details"]]],
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"medical-billing-openings",
+					"medical-billing-opening-details",
+					"application-form-details",
+					"general-openings-details",
+					"utility-opening-details",
+				],
+			]
+		],
 	},
 ]

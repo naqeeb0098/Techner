@@ -17,6 +17,7 @@
   "department",
   "published",
   "route",
+  "full_url",
   "column_break_dates",
   "employment_type",
   "location",
@@ -40,6 +41,15 @@
    "label": "Route",
    "no_copy": 1,
    "unique": 1
+  },
+  {
+   "fieldname": "full_url",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "Full URL",
+   "read_only": 1,
+   "is_virtual": 1,
+   "description": "Website address of this opening (base URL + route). Click to open it."
   },
   {
    "fieldname": "column_break_status",
@@ -70,6 +80,7 @@
   {
    "fieldname": "designation",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "Designation",
    "options": "Designation"
   },
@@ -149,7 +160,7 @@
    "link_fieldname": "medical_billing_opening"
   }
  ],
- "modified": "2026-12-11 08:14:38.277432",
+ "modified": "2026-12-17 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Techner",
  "name": "Medical Billing Opening",

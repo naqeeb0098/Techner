@@ -9,6 +9,12 @@ from frappe.model.document import Document
 from frappe.utils import getdate, today
 
 class MedicalBillingOpening(Document):
+	@property
+	def full_url(self):
+		from techner.techner.custom.opening_url import get_opening_url
+
+		return get_opening_url(self)
+
 	def validate(self):
 		self.set_route()
 		if self.closing_date and self.posted_on and getdate(self.closing_date) < getdate(self.posted_on):

@@ -33,6 +33,7 @@
   "software_proficiency",
   "final_details_section",
   "resume_attachment",
+  "resume_extraction",
   "review_section",
   "status",
   "internal_status",
@@ -203,6 +204,15 @@
    "reqd": 1
   },
   {
+   "fieldname": "resume_extraction",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Resume Extraction",
+   "no_copy": 1,
+   "read_only": 1,
+   "description": "Text of the attached resume, filled automatically; used by Resume Search in the list."
+  },
+  {
    "fieldname": "review_section",
    "fieldtype": "Section Break",
    "label": "Review"
@@ -250,7 +260,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-15 16:46:39.098528",
+ "modified": "2026-12-17 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Techner",
  "name": "Medical Billing Job Application",

@@ -2,7 +2,7 @@
  "actions": [],
  "allow_rename": 1,
  "autoname": "field:email_address",
- "creation": "2026-07-02 06:43:16.419759",
+ "creation": "2026-12-17 12:20:27.047913",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -27,6 +27,7 @@
   "applicant_notes_section",
   "applicant_notes",
   "resume",
+  "resume_extraction",
   "column_break_bdal",
   "internal_status"
  ],
@@ -156,6 +157,7 @@
    "fetch_from": "job_opening.designation",
    "fieldname": "designation",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Designation",
    "read_only": 1
   },
@@ -169,12 +171,21 @@
    "fieldname": "resume",
    "fieldtype": "Attach",
    "label": "Resume"
+  },
+  {
+   "description": "Text of the attached resume, filled automatically; used by Resume Search in the list.",
+   "fieldname": "resume_extraction",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Resume Extraction",
+   "no_copy": 1,
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-07-03 15:13:30.357083",
+ "modified": "2026-12-18 06:08:44.640361",
  "modified_by": "Administrator",
  "module": "Techner",
  "name": "Utility Applicants",

@@ -1,0 +1,17 @@
+/*
+ * Job application web forms (Telecom, Maritime, General, Utilities, Medical Billing): the upload box
+ * keeps its defaults (private file; large images optimized) but does not show the Optimize / Private
+ * checkboxes or the "Set all public / private" button, which only confuse applicants.
+ */
+body[data-path^="job-application"] .file-uploader .config-area,
+body[data-path^="seafarer-application-form"] .file-uploader .config-area,
+body[data-path^="general-applicant"] .file-uploader .config-area,
+body[data-path^="utility-applicants"] .file-uploader .config-area,
+body[data-path^="medical-billing-job-application"] .file-uploader .config-area,
+body[data-path^="job-application"] .modal:has(.file-uploader) .modal-footer .btn-secondary,
+body[data-path^="seafarer-application-form"] .modal:has(.file-uploader) .modal-footer .btn-secondary,
+body[data-path^="general-applicant"] .modal:has(.file-uploader) .modal-footer .btn-secondary,
+body[data-path^="utility-applicants"] .modal:has(.file-uploader) .modal-footer .btn-secondary,
+body[data-path^="medical-billing-job-application"] .modal:has(.file-uploader) .modal-footer .btn-secondary {
+	display: none !important;
+}

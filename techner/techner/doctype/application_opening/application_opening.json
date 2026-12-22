@@ -9,6 +9,7 @@
   "application_opening",
   "descriptions",
   "route",
+  "full_url",
   "published",
   "status",
   "column_break_xpyh",
@@ -41,6 +42,15 @@
    "label": "Route"
   },
   {
+   "fieldname": "full_url",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "Full URL",
+   "read_only": 1,
+   "is_virtual": 1,
+   "description": "Website address of this opening (base URL + route). Click to open it."
+  },
+  {
    "default": "0",
    "fieldname": "published",
    "fieldtype": "Check",
@@ -61,6 +71,7 @@
   {
    "fieldname": "designation",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "Designation",
    "options": "Designation"
   },
@@ -110,11 +121,11 @@
    "link_fieldname": "application_opening"
   }
  ],
- "modified": "2026-05-14 08:20:31.112419",
+ "modified": "2026-12-17 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Techner",
  "name": "Application Opening",
- "naming_rule": "Expression",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {
